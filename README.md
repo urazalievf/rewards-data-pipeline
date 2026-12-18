@@ -7,6 +7,16 @@ medallion (bronze → silver → gold) architecture.
 It answers one question end to end: *for a given member and card, did the
 rewards earned this month beat the card's annual fee?*
 
+![The rewards_medallion DAG: five landing feeds pass through bronze, silver and gold into four rewards marts, above the data-quality contract that guards them](docs/images/hero.png)
+
+[Quick start](#quick-start) · [What it demonstrates](#what-it-demonstrates) ·
+[The interesting logic](#the-interesting-logic) ·
+[Bad data](#bad-data-is-expected-not-assumed-away) ·
+[Orchestration](#orchestration) · [Commands](#commands)
+
+It runs on a laptop with seeded data, or in a container with no Java on hand,
+and the same commit runs local, UAT and production by configuration alone.
+
 ```
 landing/            bronze/              silver/                gold/
 ├─ transactions ──► raw + lineage ────► deduped, FX-normalised ─┐
